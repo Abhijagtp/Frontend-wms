@@ -48,11 +48,11 @@ function PalletDrawer({ id, onClose }: { id: string | null; onClose: () => void 
             <div key={op.id} className="summary-box" style={{ padding: '8px 10px', fontSize: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
                 <Badge tone={op.operation_type === 'LOAD' ? 'blue' : op.operation_type === 'TRANSFER' ? 'cyan' : 'amber'}>{titleCase(op.operation_type)}</Badge>
-                <span className="mono" style={{ color: '#737469' }}>{formatDateTime(op.created_at)}</span>
+                <span className="mono" style={{ color: 'var(--text-secondary)' }}>{formatDateTime(op.created_at)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="mono">{op.source_location_code || '—'} <ArrowRight size={11} style={{ display: 'inline', verticalAlign: '-1px' }} /> {op.destination_location_code || '—'}</span>
-                <span style={{ color: '#737469' }}>by {op.performed_by_username || '—'}</span>
+                <span style={{ color: 'var(--text-secondary)' }}>by {op.performed_by_username || '—'}</span>
               </div>
             </div>
           ))}
@@ -74,7 +74,7 @@ export function InventoryPage() {
     { accessorKey: 'barcode', header: 'Barcode', enableSorting: false, cell: ({ row }) => <span className="mono">{row.original.barcode}</span> },
     { accessorKey: 'product_name', header: 'Product', cell: ({ row }) => <span className="primary-cell">{row.original.product_name}</span> },
     { accessorKey: 'quantity', header: 'Quantity', enableSorting: false },
-    { accessorKey: 'location_code', header: 'Location', enableSorting: false, cell: ({ row }) => row.original.location_code ? <span className="location-pill">{row.original.location_code}</span> : <span style={{ color: '#96968C' }}>Outside warehouse</span> },
+    { accessorKey: 'location_code', header: 'Location', enableSorting: false, cell: ({ row }) => row.original.location_code ? <span className="location-pill">{row.original.location_code}</span> : <span style={{ color: 'var(--text-muted)' }}>Outside warehouse</span> },
     { accessorKey: 'status', header: 'Status', enableSorting: false, cell: ({ row }) => <StatusBadge status={row.original.status} /> },
     { accessorKey: 'created_at', header: 'Created', cell: ({ row }) => formatDate(row.original.created_at) },
     { id: 'view', header: '', enableSorting: false, cell: ({ row }) => <button className="icon-button" onClick={() => setSelected(row.original.id)} aria-label={`View ${row.original.pallet_number}`}><ArrowUpRight size={15} /></button> },

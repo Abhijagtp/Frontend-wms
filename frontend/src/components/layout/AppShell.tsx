@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { LoadingState } from '@/components/ui/common'
 import { Brand } from '@/components/shared/Brand'
 import { ConnectionStatus } from '@/components/shared/ConnectionStatus'
+import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { useAuthStore, canManageUsers, canViewAnalytics } from '@/store/auth-store'
 import { useTransferStore } from '@/store/transfer-ui-store'
 import { api } from '@/services/api'
@@ -80,7 +81,7 @@ export function AppShell() {
       </aside>
       <div className={cn('shell-main', collapsed && 'is-collapsed')}>
         <header className="topbar"><div className="breadcrumbs"><button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={18} /></button><span className="breadcrumb-root">Workspace</span><span className="breadcrumb-root">/</span><strong>{pathTitle(location.pathname)}</strong></div>
-          <div className="top-actions"><ConnectionStatus /><span className="top-separator" />
+          <div className="top-actions"><ConnectionStatus /><span className="top-separator" /><ThemeToggle /><span className="top-separator" />
             <DropdownMenu.Root><DropdownMenu.Trigger asChild><button className="icon-button" aria-label="Notifications"><Bell size={17} /></button></DropdownMenu.Trigger><DropdownMenu.Portal><DropdownMenu.Content align="end" sideOffset={8} className="dropdown-content"><DropdownMenu.Label className="dropdown-label">Notifications</DropdownMenu.Label><div className="dropdown-label" style={{ border: 0, lineHeight: 1.5 }}>A notification feed is not available from this API.</div></DropdownMenu.Content></DropdownMenu.Portal></DropdownMenu.Root>
             <span className="top-separator" />
             <DropdownMenu.Root><DropdownMenu.Trigger asChild><button className="profile-trigger" aria-label="Open profile menu"><span className="avatar">{initials(name)}</span><span className="profile-copy"><strong>{name}</strong><small>{titleCase(user.role)}</small></span><ChevronDown size={13} /></button></DropdownMenu.Trigger><DropdownMenu.Portal><DropdownMenu.Content align="end" sideOffset={10} className="dropdown-content"><DropdownMenu.Label className="dropdown-label">Signed in as <strong>{user.username}</strong></DropdownMenu.Label><DropdownMenu.Item className="dropdown-item" onSelect={() => navigate('/settings')}><ShieldCheck size={14} /> Account settings</DropdownMenu.Item><DropdownMenu.Item className="dropdown-item destructive" onSelect={logout}><LogOut size={14} /> Sign out</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Portal></DropdownMenu.Root>

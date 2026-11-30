@@ -21,10 +21,10 @@ export function locationCoordinates(code: string) {
 export function PalletGraphic({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`} aria-hidden="true">
-      <rect x="-15" y="-12" width="30" height="24" rx="2.5" fill="#E8D8C3" stroke="#9D633D" strokeWidth="1.1" />
-      <rect x="-11" y="-8.5" width="22" height="17" rx="1" fill="#F5EBDD" stroke="#B68B60" strokeWidth=".75" />
-      <path d="M-4-8.5v17M4-8.5v17M-11-2.8h22M-11 3h22" stroke="#B68B60" strokeOpacity=".75" strokeWidth=".8" />
-      <path d="M-14 11h28M-11 14h22" stroke="#84512F" strokeWidth="1.3" strokeLinecap="round" />
+      <rect x="-15" y="-12" width="30" height="24" rx="2.5" fill="var(--pallet-fill)" stroke="var(--pallet-stroke)" strokeWidth="1.1" />
+      <rect x="-11" y="-8.5" width="22" height="17" rx="1" fill="var(--pallet-inner)" stroke="var(--pallet-detail)" strokeWidth=".75" />
+      <path d="M-4-8.5v17M4-8.5v17M-11-2.8h22M-11 3h22" stroke="var(--pallet-detail)" strokeOpacity=".75" strokeWidth=".8" />
+      <path d="M-14 11h28M-11 14h22" stroke="var(--pallet-skid)" strokeWidth="1.3" strokeLinecap="round" />
     </g>
   )
 }
@@ -32,8 +32,8 @@ export function PalletGraphic({ x, y, scale = 1 }: { x: number; y: number; scale
 export function TransferPoint({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`} aria-hidden="true">
-      <rect x="-15" y="-12" width="30" height="24" rx="3" fill="#E9D9B8" stroke="#AE8952" strokeWidth="1" />
-      <path d="M-9-3h18M-9 3h18M-5-7l-4 4 4 4M5-1l4 4-4 4" stroke="#75582B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="-15" y="-12" width="30" height="24" rx="3" fill="var(--transfer-surface)" stroke="var(--transfer)" strokeWidth="1.1" />
+      <path d="M-9-3h18M-9 3h18M-5-7l-4 4 4 4M5-1l4 4-4 4" stroke="var(--transfer-text)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </g>
   )
 }
@@ -51,15 +51,18 @@ export const WarehouseCell = memo(function WarehouseCell({ location, selected, d
   const occupied = location.status === 'OCCUPIED'
   const transfer = location.type === 'TRANSFER'
   const status = transfer ? 'Transfer point' : occupied ? 'Occupied' : 'Available'
+  const statusAttr = transfer ? 'transfer' : occupied ? 'occupied' : 'available'
 
-  const fill = transfer ? '#F5EFE3' : occupied ? '#F8ECEA' : '#EEF3EE'
-  const stroke = selected ? '#9D633D' : transfer ? '#AE8952' : occupied ? '#AD625B' : '#66876B'
-  const codeColor = selected ? '#7D4C2B' : transfer ? '#75582B' : occupied ? '#7C3B35' : '#3D5B42'
-  const labelColor = transfer ? '#8F6D39' : occupied ? '#AD625B' : '#537358'
+  const stroke = selected ? 'var(--accent)' : transfer ? 'var(--transfer)' : occupied ? 'var(--occupied)' : 'var(--available)'
+  const codeColor = selected ? 'var(--accent-soft-text)' : transfer ? 'var(--transfer-text)' : occupied ? 'var(--occupied-text)' : 'var(--available-text)'
+  const labelColor = transfer ? 'var(--transfer)' : occupied ? 'var(--occupied)' : 'var(--available)'
 
   return (
     <g
       className={`warehouse-cell${dimmed ? ' is-dim' : ''}`}
+      data-status={statusAttr}
+      data-selected={selected ? 'true' : undefined}
+      data-location-code={location.code}
       role="button"
       tabIndex={0}
       aria-label={`${location.code}, ${status}${location.pallet ? `, pallet ${location.pallet.pallet_number}` : ''}`}
@@ -73,8 +76,8 @@ export const WarehouseCell = memo(function WarehouseCell({ location, selected, d
       }}
     >
       <title>{location.code} · {status}{location.pallet ? ` · ${location.pallet.pallet_number}` : ''}</title>
-      <rect className="cell-base" x={point.x} y={point.y} width={CELL_W} height={CELL_H} rx="4" fill={fill} stroke={stroke} strokeWidth={selected ? 2 : 1.15} />
-      <rect className="cell-focus" x={point.x + 3} y={point.y + 3} width={CELL_W - 6} height={CELL_H - 6} rx="2" fill="none" stroke={selected ? '#9D633D' : 'transparent'} strokeOpacity=".45" />
+      <rect className="cell-base" x={point.x} y={point.y} width={CELL_W} height={CELL_H} rx="4" strokeWidth={selected ? 2.2 : 1.15} />
+      <rect className="cell-focus" x={point.x + 3} y={point.y + 3} width={CELL_W - 6} height={CELL_H - 6} rx="2" fill="none" stroke={selected ? 'var(--accent)' : 'transparent'} strokeOpacity=".45" />
       <path d={`M${point.x + 1} ${point.y + 6}v-2a3 3 0 0 1 3-3h5`} stroke={stroke} strokeWidth="1.2" />
       <text className="mono-svg" x={point.x + 10} y={point.y + 18} fill={codeColor} fontSize="10.5" fontWeight="600">{location.code}</text>
       <text x={point.x + 10} y={point.y + 34} fill={labelColor} fontSize="7" fontWeight="600" letterSpacing=".45">{transfer ? 'TRANSFER' : occupied ? 'OCCUPIED' : 'AVAILABLE'}</text>
@@ -84,8 +87,8 @@ export const WarehouseCell = memo(function WarehouseCell({ location, selected, d
         <PalletGraphic x={point.x + 81} y={point.y + 24} scale={0.8} />
       ) : (
         <g transform={`translate(${point.x + 81} ${point.y + 24})`}>
-          <rect x="-12" y="-10" width="24" height="20" rx="2" fill="#FFFFFF" fillOpacity=".6" stroke="#8CA58F" strokeWidth="1" strokeDasharray="2 2" />
-          <path d="M-3 0h6M0-3v6" stroke="#66876B" strokeWidth="1.1" />
+          <rect x="-12" y="-10" width="24" height="20" rx="2" fill="var(--surface)" fillOpacity=".55" stroke="var(--available)" strokeOpacity=".65" strokeWidth="1" strokeDasharray="2 2" />
+          <path d="M-3 0h6M0-3v6" stroke="var(--available)" strokeWidth="1.1" />
         </g>
       )}
     </g>
@@ -110,12 +113,12 @@ export const WarehouseGrid = memo(function WarehouseGrid({
   const sorted = useMemo(() => [...locations].sort((a, b) => a.code.localeCompare(b.code)), [locations])
   return (
     <g>
-      <rect x="61" y="54" width="674" height="346" rx="5" fill="#FFFFFF" stroke="#D2CEC2" />
+      <rect x="61" y="54" width="674" height="346" rx="5" fill="var(--surface)" stroke="var(--border-strong)" />
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
-          <text className="mono-svg" x={START_X + i * PITCH_X + CELL_W / 2} y="67" fill="#737469" fontSize="8.5" textAnchor="middle" fontWeight="600" letterSpacing="1">{COLS[i]}</text>
-          <text className="mono-svg" x="77" y={START_Y + i * PITCH_Y + CELL_H / 2 + 3} fill="#96968C" fontSize="8" textAnchor="middle" fontWeight="600">{String(i + 1).padStart(2, '0')}</text>
-          <path d={`M88 ${START_Y + i * PITCH_Y + CELL_H + 8}H704`} stroke="#E3E0D7" strokeWidth="1" strokeDasharray="3 5" />
+          <text className="mono-svg" x={START_X + i * PITCH_X + CELL_W / 2} y="67" fill="var(--text-secondary)" fontSize="8.5" textAnchor="middle" fontWeight="600" letterSpacing="1">{COLS[i]}</text>
+          <text className="mono-svg" x="77" y={START_Y + i * PITCH_Y + CELL_H / 2 + 3} fill="var(--text-muted)" fontSize="8" textAnchor="middle" fontWeight="600">{String(i + 1).padStart(2, '0')}</text>
+          <path d={`M88 ${START_Y + i * PITCH_Y + CELL_H + 8}H704`} stroke="var(--border)" strokeWidth="1" strokeDasharray="3 5" />
         </g>
       ))}
       {sorted.map((loc) => (
@@ -127,8 +130,8 @@ export const WarehouseGrid = memo(function WarehouseGrid({
           onSelect={onSelect}
         />
       ))}
-      <text className="mono-svg" x="94" y="393" fill="#96968C" fontSize="7.5" letterSpacing=".8">TRANSFER / A1</text>
-      <text className="mono-svg" x="700" y="393" fill="#96968C" fontSize="7.5" textAnchor="end" letterSpacing=".8">STORAGE LOCATIONS / {storageCapacity}</text>
+      <text className="mono-svg" x="94" y="393" fill="var(--text-muted)" fontSize="7.5" letterSpacing=".8">TRANSFER / A1</text>
+      <text className="mono-svg" x="700" y="393" fill="var(--text-muted)" fontSize="7.5" textAnchor="end" letterSpacing=".8">STORAGE LOCATIONS / {storageCapacity}</text>
     </g>
   )
 })
@@ -136,12 +139,12 @@ export const WarehouseGrid = memo(function WarehouseGrid({
 export function ShuttleGraphic({ attached }: { attached: boolean }) {
   return (
     <g aria-hidden="true" filter="url(#shuttle-shadow)">
-      <ellipse cx="0" cy="3" rx="21" ry="16" fill="#24251F" opacity=".18" />
-      <rect x="-19" y="-14" width="38" height="28" rx="5" fill="#24251F" stroke="#AE8952" strokeWidth="1.5" />
-      <rect x="-15" y="-10" width="30" height="20" rx="2" fill="#303129" stroke="#C99A73" strokeWidth=".7" />
-      <path d="M-14-15h8M6-15h8M-14 15h8M6 15h8" stroke="#737469" strokeWidth="3" strokeLinecap="round" />
-      <path d="M-13-10v20" stroke="#9D633D" strokeWidth="2" />
-      <circle cx="13" cy="0" r="2" fill="#C99A73" />
+      <ellipse cx="0" cy="3" rx="21" ry="16" fill="#000000" opacity=".2" />
+      <rect x="-19" y="-14" width="38" height="28" rx="5" fill="var(--shuttle-body)" stroke="var(--transfer)" strokeWidth="1.5" />
+      <rect x="-15" y="-10" width="30" height="20" rx="2" fill="var(--shuttle-inner)" stroke="var(--transfer)" strokeOpacity=".7" strokeWidth=".7" />
+      <path d="M-14-15h8M6-15h8M-14 15h8M6 15h8" stroke="var(--text-muted)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M-13-10v20" stroke="var(--accent)" strokeWidth="2" />
+      <circle cx="13" cy="0" r="2" fill="var(--transfer)" />
       {attached && <PalletGraphic x={0} y={0} scale={0.63} />}
     </g>
   )
@@ -159,7 +162,7 @@ export function LocationMarker({ code, tone }: { code: string; tone: 'source' | 
       height={CELL_H + 6}
       rx="6"
       fill="none"
-      stroke={tone === 'source' ? '#AE8952' : '#9D633D'}
+      stroke={tone === 'source' ? 'var(--transfer)' : 'var(--accent)'}
       strokeWidth="1.8"
       strokeDasharray="4 3"
       initial={{ opacity: reduced ? 1 : .45 }}
@@ -183,8 +186,8 @@ export function ShuttleRoute({ start, end, pathProgress }: { start: { cx: number
   const d = `M ${start.cx} ${start.cy} H ${end.cx} V ${end.cy}`
   return (
     <g pointerEvents="none">
-      <path d={d} stroke="#AE8952" strokeOpacity=".18" strokeWidth="8" fill="none" strokeLinejoin="round" />
-      <motion.path d={d} fill="none" stroke="#9D633D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pathLength: pathProgress }} />
+      <path d={d} stroke="var(--transfer)" strokeOpacity=".22" strokeWidth="8" fill="none" strokeLinejoin="round" />
+      <motion.path d={d} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pathLength: pathProgress }} />
     </g>
   )
 }
@@ -224,7 +227,7 @@ export function TransferAnimation({ transfer }: { transfer: VisualTransfer }) {
     <g pointerEvents="none">
       <defs>
         <filter id="shuttle-shadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#24251F" floodOpacity=".25" />
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#000000" floodOpacity=".25" />
         </filter>
       </defs>
       <LocationMarker code={transfer.source} tone="source" />
@@ -245,13 +248,13 @@ export function WarehouseMap({ data, selected = null, onSelect, filter = 'ALL', 
   const mapContent = (
     <>
       <div className="warehouse-canvas">
-        <div className="map-meta"><span className="map-meta-dot" /> FLOOR PLAN <span style={{ color: '#D2CEC2' }}>/</span> SCHEMATIC VIEW</div>
+        <div className="map-meta"><span className="map-meta-dot" /> FLOOR PLAN <span style={{ color: 'var(--border-strong)' }}>/</span> SCHEMATIC VIEW</div>
         <div className="map-meta-right">5 COLUMNS × 5 ROWS</div>
         <svg className="warehouse-svg" viewBox="0 0 800 415" role="group" aria-label={`Interactive warehouse map with ${data.total_locations} positions; A1 is the transfer point`}>
           <WarehouseGrid locations={data.locations} selected={selected} onSelect={select} filter={filter} search={search} storageCapacity={data.storage_capacity} />
           {active && <TransferAnimation transfer={active} />}
         </svg>
-        {active && <div className="map-transfer-label" role="status"><span className="connection-dot" style={{ background: '#9D633D' }} />{active.replay ? 'VISUAL REPLAY' : 'VISUAL TRANSFER'} · {transferPhase(active, progress)}</div>}
+        {active && <div className="map-transfer-label" role="status"><span className="connection-dot" style={{ background: 'var(--accent)' }} />{active.replay ? 'VISUAL REPLAY' : 'VISUAL TRANSFER'} · {transferPhase(active, progress)}</div>}
       </div>
       <div className="map-legend">
         <div className="legend-items">
@@ -261,7 +264,6 @@ export function WarehouseMap({ data, selected = null, onSelect, filter = 'ALL', 
           <span className="legend-item"><i className="legend-swatch transfer" />Transfer point</span>
           <span className="legend-item"><i className="legend-swatch active" />Visual transfer</span>
         </div>
-        <span className="map-mobile-hint">Scroll map horizontally to explore →</span>
         {!expanded && <button className="map-mobile-expand" onClick={() => setExpanded(true)}><Maximize2 size={12} /> Expand map</button>}
         <span className="map-footnote">Schematic only · not physical telemetry</span>
       </div>
