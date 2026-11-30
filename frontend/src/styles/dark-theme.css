@@ -1,0 +1,84 @@
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #171814;
+  --foreground: #F1F0E8;
+
+  --sidebar: #1D1E19;
+  --sidebar-foreground: #F1F0E8;
+  --sidebar-hover: #292A23;
+  --sidebar-border: #2F3028;
+  --sidebar-elevated-border: #3B3C32;
+  --sidebar-muted: #8E8D82;
+
+  --topbar-bg: rgba(23, 24, 20, 0.90);
+
+  --surface: #22231D;
+  --surface-secondary: #26271F;
+  --surface-elevated: #292A23;
+  --surface-hover: #2C2D25;
+  --surface-muted: #32332A;
+
+  --border: #383930;
+  --border-strong: #494A3F;
+
+  --text-primary: #F1F0E8;
+  --text-secondary: #B6B4A8;
+  --text-muted: #858579;
+
+  --accent: #B17B54;
+  --accent-hover: #C18C65;
+  --accent-foreground: #171814;
+  --accent-soft: #352B23;
+  --accent-soft-border: #554234;
+  --accent-soft-text: #E2B896;
+
+  --available: #9BB393;
+  --available-surface: #263329;
+  --available-border: #3B4F3E;
+  --available-text: #BDD1B6;
+
+  --occupied: #D28B82;
+  --occupied-surface: #3A2825;
+  --occupied-border: #5C3D38;
+  --occupied-text: #E8B1AA;
+
+  --transfer: #C5A36A;
+  --transfer-surface: #383124;
+  --transfer-border: #594C35;
+  --transfer-text: #E2C796;
+
+  --success: #9BB393;
+  --warning: #C5A36A;
+  --danger: #D28B82;
+  --info: #B5A58B;
+
+  --badge-neutral-bg: #2B2C24;
+  --badge-neutral-border: #3F4036;
+  --badge-neutral-text: #C4C2B7;
+  --badge-blue-bg: #262E35;
+  --badge-blue-border: #3A4652;
+  --badge-blue-text: #B5C7D8;
+  --badge-purple-bg: #2E2A33;
+  --badge-purple-border: #443E4D;
+  --badge-purple-text: #C9BFD6;
+
+  --pallet-fill: #513F2F;
+  --pallet-inner: #644D39;
+  --pallet-stroke: #C18C65;
+  --pallet-detail: #D5A984;
+  --pallet-skid: #B17B54;
+  --shuttle-body: #2C2D25;
+  --shuttle-inner: #393A30;
+
+  --input-background: #292A23;
+  --input-border: #494A3F;
+  --scrollbar-thumb: #3D3E34;
+  --scrollbar-thumb-hover: #535447;
+  --skeleton-base: #26271F;
+  --skeleton-highlight: #313228;
+
+  --overlay: rgba(0, 0, 0, 0.68);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
