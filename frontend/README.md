@@ -2,6 +2,12 @@
 
 A React/TypeScript operations console for the existing Django WMS. It uses Vite, Tailwind design tokens, customized shadcn-style Radix primitives, TanStack Query/Table, React Router, Zustand, Motion, and an interactive native SVG warehouse map. The backend remains the authority for inventory, permissions, and operation results.
 
+## Documentation
+
+- [API Setup & Login Credentials (`Backend/README.md`)](https://github.com/Abhijagtp/Backend-wms/blob/main/README.md)
+- [System Design & Pallet Lifecycle (`DESIGN.md`)](https://github.com/Abhijagtp/Backend-wms/blob/main/DESIGN.md)
+- [AI Usage & Engineering Ownership (`AI_USAGE.md`)](https://github.com/Abhijagtp/Backend-wms/blob/main/AI_USAGE.md)
+
 ## Run locally
 
 Use Node.js 22.12+ on the 22 LTS line, Node 24 LTS, or a newer supported LTS release.
@@ -32,7 +38,7 @@ A load or unload is submitted first. Only a successful Django response starts th
 
 ## API and permissions
 
-The frontend integrates `/auth/login/`, `/auth/token/refresh/`, `/auth/logout/`, `/auth/me/`, `/warehouse/map/`, `/warehouse/locations/{code}/`, `/pallets/` and pallet details/by-number, `/operations/`, operation details, `/operations/load/`, `/operations/unload/`, `/shuttle/status/`, all three `/analytics/` endpoints, and the `/users/` list/create/update/activate/deactivate/reset-password endpoints. API documentation is at Django's `/api/docs/`.
+The frontend integrates `/auth/login/`, `/auth/token/refresh/`, `/auth/logout/`, `/auth/me/`, `/warehouse/map/`, `/warehouse/locations/{code}/`, `/pallets/` and pallet details/by-number, `/operations/`, operation details, `/operations/load/`, `/operations/unload/`, `/operations/transfer/`, `/shuttle/status/`, all three `/analytics/` endpoints, and the `/users/` list/create/update/activate/deactivate/reset-password endpoints. API documentation is at Django's `/api/docs/`.
 
 - **Admin:** all pages and operations.
 - **Technician:** warehouse, inventory, operations, live status, and load/unload; no analytics or user management.
